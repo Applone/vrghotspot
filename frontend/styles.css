@@ -236,6 +236,15 @@ p.muted:empty {
   background: transparent;
 }
 
+.button:disabled {
+  color: #52616c;
+  background-color: #d9e2e9;
+}
+
+.button.text:disabled {
+  background-color: transparent;
+}
+
 .button:hover:not(:disabled),
 .icon-button:hover:not(:disabled) {
   box-shadow: inset 0 0 0 100px rgb(0 47 86 / 8%);
@@ -248,15 +257,6 @@ p.muted:empty {
 .button:active:not(:disabled),
 .icon-button:active:not(:disabled) {
   box-shadow: inset 0 0 0 100px rgb(0 47 86 / 14%);
-}
-
-.button:disabled {
-  color: #52616c;
-  background-color: #d9e2e9;
-}
-
-.button.text:disabled {
-  background-color: transparent;
 }
 
 .actions,
@@ -602,6 +602,18 @@ textarea {
   color: var(--error);
 }
 
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.consent input {
+  accent-color: var(--primary);
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 .switch-row {
   display: flex;
   align-items: center;
@@ -769,18 +781,6 @@ dialog h2 {
 
 .dialog-actions {
   justify-content: flex-end;
-}
-
-.consent {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.consent input {
-  accent-color: var(--primary);
-  width: 1.125rem;
-  height: 1.125rem;
 }
 
 .clipboard-fallback {
