@@ -251,7 +251,9 @@ impl Image {
     }
 
     fn signature_set(&self) -> Option<&'static SignatureSet> {
-        SIGNATURE_SETS.iter().find(|set| set.hash == self.hash)
+        SIGNATURE_SETS
+            .iter()
+            .find(|set| set.hashes.contains(&self.hash.as_str()))
     }
 
     #[cfg(any(test, all(windows, target_arch = "x86_64")))]
@@ -344,19 +346,21 @@ mod tests {
     #[test]
     fn reviewed_hash_selects_the_matching_patterns_for_runtime() {
         for set in SIGNATURE_SETS {
-            let mut image = Image::parse(fixture(set.methods)).unwrap();
-            image.hash = set.hash.to_owned();
-            image.require_verified().unwrap();
-            assert!(image.scan().unwrap());
-            for (index, &(name, text)) in set.methods.iter().enumerate() {
-                let (rva, signature) = image.method(name).unwrap();
-                assert_eq!(rva, 0x1000 + index as u32 * 256);
-                assert_eq!(signature, pattern(text).unwrap());
+            for &hash in set.hashes {
+                let mut image = Image::parse(fixture(set.methods)).unwrap();
+                image.hash = hash.to_owned();
+                image.require_verified().unwrap();
+                assert!(image.scan().unwrap());
+                for (index, &(name, text)) in set.methods.iter().enumerate() {
+                    let (rva, signature) = image.method(name).unwrap();
+                    assert_eq!(rva, 0x1000 + index as u32 * 256);
+                    assert_eq!(signature, pattern(text).unwrap());
+                }
             }
         }
 
         let mut image = Image::parse(fixture(WINDOWS_10)).unwrap();
-        image.hash = SIGNATURE_SETS[0].hash.to_owned();
+        image.hash = SIGNATURE_SETS[0].hashes[0].to_owned();
         assert!(!image.scan().unwrap());
         assert!(image.method("SharePublic").is_err());
     }

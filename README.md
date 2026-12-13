@@ -50,6 +50,7 @@ Private ICS calls require a reviewed x64 System32 `hnetcfgclient.dll` build.
 | Build | DLL SHA-256 |
 | --- | --- |
 | Windows 11 reference | `1bdccc9dabadbf372bf1a81f42aab8a4bdb48a221d816d48352b94a624f71794` |
+| Windows 11 10.0.22621.5413 | `afa77489554895da81aff497e42dceba6948ec50c678360d3777351007061a9f` |
 | Windows 10 10.0.19041.4355 | `275b3bd71a918582169d3738ccf0816150c4e33e2bb492eb53d3157f769c2499` |
 
 An unmatched DLL disables Windows Wi-Fi sharing. The check runs before

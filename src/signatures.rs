@@ -1,18 +1,21 @@
 struct SignatureSet {
     build: &'static str,
-    hash: &'static str,
+    hashes: &'static [&'static str],
     methods: &'static [(&'static str, &'static str)],
 }
 
 const SIGNATURE_SETS: &[SignatureSet] = &[
     SignatureSet {
-        build: "Windows 11 reference",
-        hash: "1bdccc9dabadbf372bf1a81f42aab8a4bdb48a221d816d48352b94a624f71794",
+        build: "Windows 11",
+        hashes: &[
+            "1bdccc9dabadbf372bf1a81f42aab8a4bdb48a221d816d48352b94a624f71794",
+            "afa77489554895da81aff497e42dceba6948ec50c678360d3777351007061a9f", // 10.0.22621.5413
+        ],
         methods: WINDOWS_11,
     },
     SignatureSet {
         build: "Windows 10 10.0.19041.4355",
-        hash: "275b3bd71a918582169d3738ccf0816150c4e33e2bb492eb53d3157f769c2499",
+        hashes: &["275b3bd71a918582169d3738ccf0816150c4e33e2bb492eb53d3157f769c2499"],
         methods: WINDOWS_10,
     },
 ];
