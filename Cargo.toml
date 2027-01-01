@@ -41,7 +41,7 @@ uuid = { version = "=1.29.3", features = ["serde", "v4"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "=0.18.2"
-zbus = { version = "=5.19.0", default-features = false, features = ["async-io", "blocking-api"] }
+zbus = { version = "=5.19.3", default-features = false, features = ["async-io", "blocking-api"] }
 
 [target.'cfg(all(windows, target_arch = "x86_64"))'.dependencies]
 windows = { version = "=0.62.2", features = [
