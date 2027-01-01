@@ -44,7 +44,7 @@ gtk = "=0.18.2"
 zbus = { version = "=5.19.0", default-features = false, features = ["async-io", "blocking-api"] }
 
 [target.'cfg(all(windows, target_arch = "x86_64"))'.dependencies]
-windows = { version = "=0.62.2", features = [
+windows = { version = "=0.101.0", features = [
     "Networking_Connectivity",
     "Networking_NetworkOperators",
     "Win32_Foundation",
